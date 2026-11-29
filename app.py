@@ -1,7 +1,36 @@
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-import os
+import streamlit as st
+import streamlit.components.v1 as components
 
-PORT = int(os.environ.get("PORT", 5000))
+st.set_page_config(
+    page_title="Learning Priorities - Projek Akhir Informatika",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+st.markdown(
+    """
+    <style>
+        #MainMenu, header, footer, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"] {
+            display: none !important;
+        }
+        .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        [data-testid="stMainBlockContainer"], .block-container {
+            padding: 0 !important;
+            margin: 0 !important;
+            max-width: 100% !important;
+        }
+        iframe {
+            width: 100% !important;
+            border: none !important;
+            display: block !important;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 HTML_CONTENT = r"""<!DOCTYPE html>
 <html lang="id">
@@ -1955,24 +1984,4 @@ buka(location.hash.slice(1), false);
 </body>
 </html>"""
 
-
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        if self.path in ("/", "/index.html"):
-            body = HTML_CONTENT.encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-        else:
-            self.send_error(404, "Not Found")
-
-    def log_message(self, format, *args):
-        print(f"[{self.address_string()}] {format % args}")
-
-
-if __name__ == "__main__":
-    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-    print(f"Learning Priorities berjalan di http://127.0.0.1:{PORT}")
-    server.serve_forever()
+components.html(HTML_CONTENT, height=1600, scrolling=True)
